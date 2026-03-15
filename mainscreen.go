@@ -3,8 +3,9 @@ package main
 import (
 	//"os"
 	"fmt"
-	"io/ioutil"
 	"log"
+	"os"
+
 	//  "strconv"
 	"strings"
 	//  "runtime"
@@ -13,20 +14,17 @@ import (
 	"encoding/json"
 	"sort"
 
-	"github.com/go-ini/ini"
-
-	"github.com/yookoala/realpath"
 	"github.com/clockworkpi/LauncherGoDev/sysgo/UI"
 	"github.com/clockworkpi/LauncherGoDev/sysgo/UI/Emulator"
-	
+	"github.com/yookoala/realpath"
+	"gopkg.in/ini.v1"
+
 	"github.com/clockworkpi/LauncherGoDev/Menu/GameShell/10_Settings"
 	"github.com/clockworkpi/LauncherGoDev/Menu/GameShell/21_Warehouse"
 	"github.com/clockworkpi/LauncherGoDev/Menu/GameShell/50_Pico8"
 	"github.com/clockworkpi/LauncherGoDev/Menu/GameShell/97_MusicPlayer"
 	"github.com/clockworkpi/LauncherGoDev/Menu/GameShell/98_TinyCloud"
 	"github.com/clockworkpi/LauncherGoDev/Menu/GameShell/99_PowerOFF"
-	
-	
 )
 
 var (
@@ -114,7 +112,7 @@ func ReadTheDirIntoPages(self *UI.MainScreen, _dir string, pglevel int, cur_page
 		return
 	}
 
-	files, err := ioutil.ReadDir(_dir)
+	files, err := os.ReadDir(_dir)
 	if err != nil {
 		log.Fatal(err)
 		return
@@ -155,7 +153,7 @@ func ReadTheDirIntoPages(self *UI.MainScreen, _dir string, pglevel int, cur_page
 				if self.IsPluginPackage(_dir + "/" + f.Name()) {
 					p_c := UI.PluginConfig{}
 
-					dat, err := ioutil.ReadFile(_dir + "/" + f.Name() + "/" + UI.Plugin_flag)
+					dat, err := os.ReadFile(_dir + "/" + f.Name() + "/" + UI.Plugin_flag)
 					UI.ShowErr(err)
 
 					err = json.Unmarshal(dat, &p_c)

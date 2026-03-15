@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"io/ioutil"
 	"log"
 	"os"
 	"os/exec"
@@ -11,17 +10,17 @@ import (
 	"strconv"
 	"strings"
 	"syscall"
-	//"encoding/json"
-	"github.com/veandco/go-sdl2/sdl"
 	gotime "time"
-	//"github.com/go-ini/ini"
+
+	//"encoding/json"
 	"github.com/cuu/gogame"
 	"github.com/cuu/gogame/display"
 	"github.com/cuu/gogame/event"
+	"github.com/veandco/go-sdl2/sdl"
 	//	"github.com/cuu/gogame/color"
 	"github.com/cuu/gogame/font"
 	"github.com/cuu/gogame/time"
-	
+
 	"github.com/clockworkpi/LauncherGoDev/sysgo"
 	"github.com/clockworkpi/LauncherGoDev/sysgo/UI"
 )
@@ -45,7 +44,7 @@ func FlashLed1(main_screen *UI.MainScreen) {
 			if main_screen.Closed == false {
 				if flash_led1_counter > 0 {
 					d := []byte(fmt.Sprintf("%d", 0))
-					err := ioutil.WriteFile(led1_proc_file, d, 0644) // turn off led1
+					err := os.WriteFile(led1_proc_file, d, 0644) // turn off led1
 					if err != nil {
 						fmt.Println(err)
 					}
@@ -56,7 +55,7 @@ func FlashLed1(main_screen *UI.MainScreen) {
 				flash_led1_counter += 1
 				if flash_led1_counter == 3 {
 					d := []byte(fmt.Sprintf("%d", 1))
-					err := ioutil.WriteFile(led1_proc_file, d, 0644)
+					err := os.WriteFile(led1_proc_file, d, 0644)
 					if err != nil {
 						fmt.Println(err)
 					}
@@ -64,7 +63,7 @@ func FlashLed1(main_screen *UI.MainScreen) {
 
 				if flash_led1_counter == 5 {
 					d := []byte(fmt.Sprintf("%d", 0))
-					err := ioutil.WriteFile(led1_proc_file, d, 0644)
+					err := os.WriteFile(led1_proc_file, d, 0644)
 					if err != nil {
 						fmt.Println(err)
 					}
@@ -80,7 +79,7 @@ func FlashLed1(main_screen *UI.MainScreen) {
 	}
 }
 
-//happens everytime when KeyDown occurs
+// happens everytime when KeyDown occurs
 func RestoreLastBackLightBrightness(main_screen *UI.MainScreen) bool {
 
 	passout_time_stage = 0
@@ -98,7 +97,7 @@ func RestoreLastBackLightBrightness(main_screen *UI.MainScreen) bool {
 			if err2 == nil {
 				if brt < last_brt {
 					d := []byte(fmt.Sprintf("%d", last_brt))
-					ioutil.WriteFile(sysgo.BackLight, d, 0644)
+					os.WriteFile(sysgo.BackLight, d, 0644)
 					last_brt = -1
 				}
 			}
@@ -112,7 +111,7 @@ func RestoreLastBackLightBrightness(main_screen *UI.MainScreen) bool {
 
 	if UI.FileExists(led1_proc_file) {
 		d := []byte(fmt.Sprintf("%d", 0))
-		err := ioutil.WriteFile(led1_proc_file, d, 0644)
+		err := os.WriteFile(led1_proc_file, d, 0644)
 		if err != nil {
 			fmt.Println(err)
 		}
@@ -131,7 +130,7 @@ func RestoreLastBackLightBrightness(main_screen *UI.MainScreen) bool {
 
 }
 
-//power stuff dealer
+// power stuff dealer
 func InspectionTeam(main_screen *UI.MainScreen) {
 
 	for {
@@ -161,7 +160,7 @@ func InspectionTeam(main_screen *UI.MainScreen) {
 								last_brt = brt
 							}
 							d := []byte(fmt.Sprintf("%d", 1)) // lowest backlight
-							ioutil.WriteFile(sysgo.BackLight, d, 0644)
+							os.WriteFile(sysgo.BackLight, d, 0644)
 						}
 					}
 				}
@@ -181,7 +180,7 @@ func InspectionTeam(main_screen *UI.MainScreen) {
 			}
 			if UI.FileExists(sysgo.BackLight) {
 				d := []byte(fmt.Sprintf("%d", 0))
-				ioutil.WriteFile(sysgo.BackLight, d, 0644)
+				os.WriteFile(sysgo.BackLight, d, 0644)
 			}
 
 			main_screen.TitleBar.InLowBackLight = 0
@@ -197,7 +196,7 @@ func InspectionTeam(main_screen *UI.MainScreen) {
 
 			if UI.FileExists(sysgo.BackLight) { //hdmi does not have BackLight dev node
 				d := []byte(fmt.Sprintf("%d", last_brt))
-				ioutil.WriteFile(sysgo.BackLight, d, 0644)
+				os.WriteFile(sysgo.BackLight, d, 0644)
 
 				main_screen.CounterScreen.Draw()
 				main_screen.CounterScreen.SwapAndShow()
@@ -215,8 +214,8 @@ func InspectionTeam(main_screen *UI.MainScreen) {
 	}
 }
 
-//If not under awesomeWM, AutoRedraw improves the experience of gsnotify
-//awesomeWM can hold individual window's content from being polluted without redrawing
+// If not under awesomeWM, AutoRedraw improves the experience of gsnotify
+// awesomeWM can hold individual window's content from being polluted without redrawing
 func AutoRedraw(main_screen *UI.MainScreen) {
 
 	for {
@@ -238,7 +237,7 @@ func PreparationInAdv() {
 		UI.System(fmt.Sprintf("sudo iw %s set power_save off >/dev/null", sysgo.WifiDev))
 
 	} else {
-		b, err := ioutil.ReadFile("sysgo/.powerlevel")
+		b, err := os.ReadFile("sysgo/.powerlevel")
 		if err != nil {
 			log.Fatal(err)
 		}
@@ -260,8 +259,8 @@ func PreparationInAdv() {
 }
 
 func release_self_fds() {
-	
-	fds_flags := []string{ ".ttf",".layout"}
+
+	fds_flags := []string{".ttf", ".layout"}
 	file_paths, err := filepath.Glob("/proc/self/fd/*")
 	if err != nil {
 		fmt.Println("release_self_fds error", err)
@@ -289,7 +288,7 @@ func release_self_fds() {
 			}
 		}
 	}
-	
+
 }
 
 func run() int {
@@ -344,15 +343,15 @@ func run() int {
 
 	running := true
 	for running {
-		peeped := event.Peep(true,sdl.KEYDOWN,sdl.KEYUP)
+		peeped := event.Peep(true, sdl.KEYDOWN, sdl.KEYUP)
 		if peeped > 1 {
-			fmt.Println("event Peeped: ",peeped)
+			fmt.Println("event Peeped: ", peeped)
 			event.Clear(sdl.KEYDOWN)
 			event.Clear(sdl.KEYUP)
 			continue
 		}
 		ev := event.Poll()
-		//fmt.Println(ev.Data["Repeat"]) //0 or "" ,1 
+		//fmt.Println(ev.Data["Repeat"]) //0 or "" ,1
 		if ev.Type == event.QUIT {
 			running = false
 			break
@@ -452,7 +451,7 @@ func run() int {
 
 		}
 		if ev.Type == event.KEYDOWN {
-			
+
 			everytime_keydown = gotime.Now()
 			if RestoreLastBackLightBrightness(main_screen) == false {
 				continue

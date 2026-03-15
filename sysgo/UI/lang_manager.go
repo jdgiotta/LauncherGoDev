@@ -2,9 +2,11 @@ package UI
 
 import (
 	"fmt"
-	"github.com/go-ini/ini"
+	"os"
+
 	"github.com/veandco/go-sdl2/ttf"
-	"io/ioutil"
+	"gopkg.in/ini.v1"
+
 	"path/filepath"
 	"strings"
 )
@@ -96,7 +98,7 @@ func (self *LangManager) SetLangs() {
 	}
 
 	if FileExists(fname) {
-		config_bytes, err := ioutil.ReadFile(fname)
+		config_bytes, err := os.ReadFile(fname)
 		if err == nil {
 			self.ConfigFilename = strings.Trim(string(config_bytes), "\r\n ")
 			if len(self.ConfigFilename) < 3 {

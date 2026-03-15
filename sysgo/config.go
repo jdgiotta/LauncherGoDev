@@ -2,8 +2,9 @@ package sysgo
 
 import (
 	"fmt"
-	"github.com/go-ini/ini"
 	"os"
+
+	"gopkg.in/ini.v1"
 )
 
 type PowerLevel struct {
@@ -32,9 +33,9 @@ var (
 	CurPowerLevel = "performance"
 	Lang          = "English"
 	WifiDev       = "wlan0"
-	
-	Aria2Url      = "ws://localhost:6800/jsonrpc"
-	SQLDB         = "foo.db" //Sqlite3
+
+	Aria2Url = "ws://localhost:6800/jsonrpc"
+	SQLDB    = "foo.db" //Sqlite3
 )
 
 func init() {

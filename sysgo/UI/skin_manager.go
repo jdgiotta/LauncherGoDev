@@ -7,9 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/go-ini/ini"
-
 	"github.com/cuu/gogame/color"
+	"gopkg.in/ini.v1"
 
 	"github.com/clockworkpi/LauncherGoDev/sysgo"
 )
